@@ -1,0 +1,85 @@
+// cache-boite-electrique
+// Cache de boîte électrique : carré creux emboîté par serrage + plaque de propreté.
+// Dernière modification : 2026-12-06
+//
+// Repère : pièce dans son sens d'impression, face visible de la plaque sur z = 0,
+// carré à emboîter vers le haut. Centrée en X et Y.
+
+// ---------------------------------------------------------------- Paramètres
+
+// Pilotage
+qualite = "export";      // "export" ($fn 96) ou "apercu" ($fn 32)
+coupe   = false;         // true : retire la moitié y < 0 pour contrôler l'intérieur
+
+// Boîte électrique (mesures)
+boite_interieur = 55;    // mm, largeur = hauteur intérieure de la boîte rouge
+profondeur_emboitement = 10; // mm, profondeur du carré dans la boîte
+
+// Tolérance (ajustement serré, §10 : départ 0,15 mm, non étalonné)
+jeu = 0.15;              // mm, retiré de chaque côté du carré
+
+// Carré emboîté
+paroi_carre = 2;         // mm, épaisseur des parois du carré creux
+chanfrein_entree = 0.5;  // mm, chanfrein extérieur en bout de carré pour l'entrée
+
+// Plaque de propreté
+plaque_cote = 98;        // mm, côté de la plaque carrée
+plaque_epaisseur = 3;    // mm
+arrondi = 1.5;           // mm, rayon des bords arrondis (face visible et coins)
+
+// Fusion entre volumes (évite les faces coïncidentes)
+epsilon = 0.01;          // mm
+
+// ---------------------------------------------------------------- Dérivées
+
+$fn = qualite == "export" ? 96 : 32;
+
+carre_exterieur = boite_interieur - 2 * jeu;            // côté extérieur du carré
+carre_interieur = carre_exterieur - 2 * paroi_carre;    // côté du vide intérieur
+hauteur_totale  = plaque_epaisseur + profondeur_emboitement;
+taille_coupe    = plaque_cote + 2;                       // bloc qui retire la moitié
+
+include <BOSL2/std.scad>
+
+// ---------------------------------------------------------------- Modules
+
+// Plaque de propreté : face visible (z = 0) et coins arrondis,
+// face contre le mur (dessus à l'impression) laissée vive pour bien plaquer.
+module plaque() {
+    cuboid([plaque_cote, plaque_cote, plaque_epaisseur],
+           rounding = arrondi, edges = [BOTTOM, "Z"], anchor = BOTTOM);
+}
+
+// Carré creux qui s'emboîte dans la boîte, ouvert côté boîte (fils et connecteurs).
+module carre() {
+    up(plaque_epaisseur - epsilon)
+    difference() {
+        cuboid([carre_exterieur, carre_exterieur, profondeur_emboitement + epsilon],
+               chamfer = chanfrein_entree, edges = TOP, anchor = BOTTOM);
+        down(epsilon)
+        cuboid([carre_interieur, carre_interieur, profondeur_emboitement + 3 * epsilon],
+               anchor = BOTTOM);
+    }
+}
+
+module piece() {
+    union() {
+        plaque();
+        carre();
+    }
+}
+
+module assemblage() {
+    color("white") piece();
+}
+
+// ---------------------------------------------------------------- Rendu
+
+if (coupe) {
+    difference() {
+        assemblage();
+        fwd(taille_coupe / 2) cube([taille_coupe, taille_coupe, 3 * hauteur_totale], center = true);
+    }
+} else {
+    assemblage();
+}
