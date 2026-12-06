@@ -23,7 +23,7 @@ paroi_carre = 2;         // mm, épaisseur des parois du carré creux
 chanfrein_entree = 0.5;  // mm, chanfrein extérieur en bout de carré pour l'entrée
 
 // Plaque de propreté
-plaque_cote = 98;        // mm, côté de la plaque carrée
+debord_plaque = 18;      // mm, débord de la plaque de chaque côté du trou de la boîte
 plaque_epaisseur = 3;    // mm
 arrondi = 1.5;           // mm, rayon des bords arrondis (face visible et coins)
 
@@ -36,6 +36,7 @@ $fn = qualite == "export" ? 96 : 32;
 
 carre_exterieur = boite_interieur - 2 * jeu;            // côté extérieur du carré
 carre_interieur = carre_exterieur - 2 * paroi_carre;    // côté du vide intérieur
+plaque_cote     = boite_interieur + 2 * debord_plaque;   // côté de la plaque carrée
 hauteur_totale  = plaque_epaisseur + profondeur_emboitement;
 taille_coupe    = plaque_cote + 2;                       // bloc qui retire la moitié
 
