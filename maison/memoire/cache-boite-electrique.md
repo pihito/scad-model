@@ -41,4 +41,4 @@
 ## Points ouverts
 - Jeu serré de 0,15 mm pas encore étalonné : risque de serrage trop dur ou trop lâche.
 - Coins intérieurs de la boîte rouge : s'ils sont arrondis, les coins vifs du carré peuvent buter.
-- La plaque déborde de 18 mm de chaque côté de la boîte. Vérifier qu’elle ne bute pas sur l’ngle de mur visible à gauche du trou.
+- La plaque déborde de 18 mm de chaque côté de la boîte. Vérifier qu'elle ne bute pas sur l'angle de mur visible à gauche du trou.
