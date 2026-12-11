@@ -14,7 +14,8 @@
 | I-07 | Carré centré sur la plaque | demande du 2026-12-06 | active (s'applique au rectangle) |
 | I-08 | Bords légèrement arrondis | demande du 2026-12-06 | active |
 | I-09 | Une seule couleur : PLA blanc | demande du 2026-12-06 | active |
-| I-10 | La plaque déborde de 1,8 cm de chaque côté du trou (référence : intérieur de la boîte, 55 mm), soit une plaque de 91 mm | demande du 2026-12-06 | active — à confirmer depuis le 2026-12-11 : débord compté sur la hauteur (55 mm), plaque gardée carrée à 91 mm, d'où 19 mm de débord en largeur |
+| I-10 | La plaque déborde de 1,8 cm de chaque côté du trou (référence : intérieur de la boîte, 55 mm), soit une plaque de 91 mm | demande du 2026-12-06 | active — précisée le 2026-12-11 (validé par l'utilisateur) : débord compté sur la hauteur (55 mm), plaque carrée de 91 mm, d'où 19 mm de débord en largeur |
+| I-14 | La plaque reste carrée (91 × 91 mm) même si la partie emboîtée est rectangulaire | demande du 2026-12-11 | active |
 | I-11 | Partie emboîtée rectangulaire : hauteur inchangée (55 mm), largeur réduite de 2 mm (53 mm) | mesure d'impression du 2026-12-11 (la largeur ne rentrait pas) | active |
 | I-12 | Profondeur d'emboîtement divisée par 2 : 5 mm | demande du 2026-12-11 | active |
 | I-13 | Plaque de 2 mm d'épaisseur, pour que ce soit plus fin | demande du 2026-12-11 | active |
@@ -42,10 +43,10 @@
 |---|---|---|
 | 2026-12-06 | 841b200 | Création : carré creux 54,7 × 54,7 × 10 mm, plaque 98 × 98 × 3 mm |
 | 2026-12-06 | f322dd0 | Plaque ramenée à 91 × 91 mm : débord de 18 mm par côté (I-10) |
-| 2026-12-11 | (ce commit, branche `piece/cache-boite-electrique-ajustement`) | Rectangle 52,7 × 54,7 mm, emboîtement de 5 mm, plaque de 2 mm |
+| 2026-12-11 | 6803d31 | Rectangle 52,7 × 54,7 mm, emboîtement de 5 mm, plaque de 2 mm |
+| 2026-12-11 | (ce commit) | Plaque carrée confirmée (I-14) |
 
 ## Points ouverts
 - Jeu serré de 0,15 mm pas encore validé sur la hauteur avec la nouvelle profondeur de 5 mm : la tenue par serrage est plus faible sur 5 mm que sur 10 mm.
-- Plaque gardée carrée (91 × 91 mm) : débord de 19 mm en largeur et 18 mm en hauteur. À confirmer (cf. I-10).
 - Coins intérieurs de la boîte rouge : s'ils sont arrondis, les coins vifs de la partie emboîtée peuvent buter.
 - La plaque déborde de 18 à 19 mm de chaque côté de la boîte. Vérifier qu'elle ne bute pas sur l'angle de mur visible à gauche du trou.
