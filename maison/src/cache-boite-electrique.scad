@@ -1,9 +1,9 @@
 // cache-boite-electrique
-// Cache de boîte électrique : carré creux emboîté par serrage + plaque de propreté.
-// Dernière modification : 2026-12-06
+// Cache de boîte électrique : rectangle creux emboîté par serrage + plaque de propreté.
+// Dernière modification : 2026-12-11
 //
 // Repère : pièce dans son sens d'impression, face visible de la plaque sur z = 0,
-// carré à emboîter vers le haut. Centrée en X et Y.
+// rectangle à emboîter vers le haut. Centrée en X et Y ; X = largeur, Y = hauteur sur le mur.
 
 // ---------------------------------------------------------------- Paramètres
 
@@ -12,19 +12,20 @@ qualite = "export";      // "export" ($fn 96) ou "apercu" ($fn 32)
 coupe   = false;         // true : retire la moitié y < 0 pour contrôler l'intérieur
 
 // Boîte électrique (mesures)
-boite_interieur = 55;    // mm, largeur = hauteur intérieure de la boîte rouge
-profondeur_emboitement = 10; // mm, profondeur du carré dans la boîte
+boite_largeur = 53;      // mm, largeur intérieure de la boîte rouge (55 trop large à l'essai)
+boite_hauteur = 55;      // mm, hauteur intérieure de la boîte rouge
+profondeur_emboitement = 5; // mm, profondeur du rectangle dans la boîte
 
 // Tolérance (ajustement serré, §10 : départ 0,15 mm, non étalonné)
-jeu = 0.15;              // mm, retiré de chaque côté du carré
+jeu = 0.15;              // mm, retiré de chaque côté du rectangle
 
-// Carré emboîté
-paroi_carre = 2;         // mm, épaisseur des parois du carré creux
-chanfrein_entree = 0.5;  // mm, chanfrein extérieur en bout de carré pour l'entrée
+// Rectangle emboîté
+paroi_carre = 2;         // mm, épaisseur des parois du rectangle creux
+chanfrein_entree = 0.5;  // mm, chanfrein extérieur en bout de rectangle pour l'entrée
 
 // Plaque de propreté
-debord_plaque = 18;      // mm, débord de la plaque de chaque côté du trou de la boîte
-plaque_epaisseur = 3;    // mm
+debord_plaque = 18;      // mm, débord de la plaque de chaque côté, compté sur la hauteur de la boîte
+plaque_epaisseur = 2;    // mm
 arrondi = 1.5;           // mm, rayon des bords arrondis (face visible et coins)
 
 // Fusion entre volumes (évite les faces coïncidentes)
@@ -34,9 +35,11 @@ epsilon = 0.01;          // mm
 
 $fn = qualite == "export" ? 96 : 32;
 
-carre_exterieur = boite_interieur - 2 * jeu;            // côté extérieur du carré
-carre_interieur = carre_exterieur - 2 * paroi_carre;    // côté du vide intérieur
-plaque_cote     = boite_interieur + 2 * debord_plaque;   // côté de la plaque carrée
+carre_ext_largeur = boite_largeur - 2 * jeu;            // largeur extérieure du rectangle
+carre_ext_hauteur = boite_hauteur - 2 * jeu;            // hauteur extérieure du rectangle
+carre_int_largeur = carre_ext_largeur - 2 * paroi_carre;  // largeur du vide intérieur
+carre_int_hauteur = carre_ext_hauteur - 2 * paroi_carre;  // hauteur du vide intérieur
+plaque_cote     = boite_hauteur + 2 * debord_plaque;     // côté de la plaque carrée
 hauteur_totale  = plaque_epaisseur + profondeur_emboitement;
 taille_coupe    = plaque_cote + 2;                       // bloc qui retire la moitié
 
@@ -51,14 +54,14 @@ module plaque() {
            rounding = arrondi, edges = [BOTTOM, "Z"], anchor = BOTTOM);
 }
 
-// Carré creux qui s'emboîte dans la boîte, ouvert côté boîte (fils et connecteurs).
+// Rectangle creux qui s'emboîte dans la boîte, ouvert côté boîte (fils et connecteurs).
 module carre() {
     up(plaque_epaisseur - epsilon)
     difference() {
-        cuboid([carre_exterieur, carre_exterieur, profondeur_emboitement + epsilon],
+        cuboid([carre_ext_largeur, carre_ext_hauteur, profondeur_emboitement + epsilon],
                chamfer = chanfrein_entree, edges = TOP, anchor = BOTTOM);
         down(epsilon)
-        cuboid([carre_interieur, carre_interieur, profondeur_emboitement + 3 * epsilon],
+        cuboid([carre_int_largeur, carre_int_hauteur, profondeur_emboitement + 3 * epsilon],
                anchor = BOTTOM);
     }
 }
