@@ -20,7 +20,7 @@
 | I-13 | Enroulement du haut vers l'avant, rayon 5 mm (essai) | demande du 2026-12-11 | active |
 | I-14 | PLA | demande du 2026-12-11 | active |
 | I-15 | Impression debout, bac du bas sur le plateau | validé le 2026-12-11 (option A) | active |
-| I-16 | Rebords latéraux de 10 mm sur toute la hauteur, plus le bac en bas | déduit de la 2ᵉ photo | à confirmer |
+| I-16 | Rebords latéraux de 10 mm sur toute la hauteur, plus le bac en bas | déduit de la 2ᵉ photo — validé le 2026-12-12 | active |
 
 ## Décisions de conception
 - 2026-12-11 — D-01 : la pièce s'imprime debout (cf. I-15). Les lèvres se construisent alors verticalement, sans surplomb ni chanfrein. Les clips fléchissent dans le plan des couches, ce qui les rend plus solides. C'est une exception à la règle « plus grande face à plat » du §6.
@@ -40,9 +40,9 @@
 ## Historique des itérations
 | Date | Commit | Résumé |
 |---|---|---|
-| 2026-12-11 | (ce commit) | Création : bac en U 50 × 62 × 10 mm, clips à 20,4 mm avec lèvres de 5 mm, enroulement R 5, impression debout |
+| 2026-12-11 | 4a8eee8 | Création : bac en U 50 × 62 × 10 mm, clips à 20,4 mm avec lèvres de 5 mm, enroulement R 5, impression debout |
+| 2026-12-12 | (ce commit) | I-16 confirmée : rebords latéraux sur toute la hauteur (pas de changement de géométrie) |
 
 ## Points ouverts
-- I-16 à confirmer : rebords sur toute la hauteur ou seulement le bac en bas.
 - Insertion : l'ouverture entre les lèvres est de 36 mm pour une télécommande de 45 mm. Elle s'insère donc en glissant par le haut, pas en forçant de face. L'enroulement du haut (5 mm) réduit la place près du dos sur les 5 derniers mm : à vérifier à l'essai.
 - Rigidité des clips en PLA à valider après impression.
