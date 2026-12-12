@@ -1,6 +1,6 @@
 // porte-telecommande
 // Support mural pour télécommande : bac en U et deux clips latéraux à lèvre.
-// Dernière modification : 2026-12-11
+// Dernière modification : 2026-12-12
 
 /* ===================== Paramètres (mm) ===================== */
 
@@ -22,6 +22,7 @@ levre          = 5;    // avancée de la lèvre vers l'intérieur
 
 // --- Haut de la plaque ---
 rayon_enroulement = 5; // rayon de l'enroulement du haut vers l'avant
+arrondi_haut      = 5; // arrondi de l'angle haut-avant des rebords latéraux
 
 // --- Impression ---
 jeu            = 0.3;  // tolérance des ajustements (§10 : glissant)
@@ -51,6 +52,7 @@ y_coupe           = clip_bas + clip_longueur / 2;
 assert(interieur_largeur >= tel_largeur + 2 * jeu, "Télécommande trop large pour l'intérieur");
 assert(place_epaisseur >= tel_epaisseur + jeu, "Télécommande trop épaisse pour passer sous les lèvres");
 assert(rayon_enroulement > paroi, "Rayon d'enroulement inférieur à la paroi");
+assert(arrondi_haut <= profondeur && arrondi_haut <= hauteur - clip_haut, "Arrondi du haut trop grand");
 
 echo(str("Place en largeur : ", interieur_largeur, " mm ; sous les lèvres : ", place_epaisseur,
          " mm ; passage entre lèvres : ", passage_levres, " mm"));
@@ -89,8 +91,14 @@ module bac() {
 }
 
 // Rebord latéral gauche, avec son clip (le droit est obtenu par symétrie).
+// L'angle haut-avant est arrondi pour guider la télécommande à l'insertion.
 module flanc() {
-    cube([paroi, hauteur, profondeur]);
+    extrude_x(paroi)
+    hull() {
+        square([hauteur - arrondi_haut, profondeur]);
+        square([hauteur, profondeur - arrondi_haut]);
+        translate([hauteur - arrondi_haut, profondeur - arrondi_haut]) circle(r = arrondi_haut);
+    }
     clip();
 }
 
